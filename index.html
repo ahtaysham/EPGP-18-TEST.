@@ -33,6 +33,9 @@
 @media(max-width:600px){#attendanceView .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}#attendanceView .stat{padding:9px}#attendanceView .stat strong{font-size:17px}#attendanceView table{font-size:10px}#attendanceView th,#attendanceView td{padding:8px 6px}}
 
 .task-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 18px}.task-stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px}.task-stat b{display:block;font-size:23px;margin:5px 0}.task-stat span{font-size:10px;color:var(--muted)}.task-item{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}.task-item:last-child{border-bottom:0}.task-mark{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}.task-main{flex:1;min-width:0}.task-main strong{font-size:12px}.task-meta{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}.task-actions{display:flex;gap:6px;flex-wrap:wrap}.task-actions select{max-width:130px}.task-chip{display:inline-flex;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:800;background:#f0f3f9;color:#52617a;margin-right:4px}.task-chip.urgent{background:#fff0ed;color:#a33}.task-chip.high{background:#fff5df;color:#8a6417}.task-empty{padding:32px 12px;text-align:center;color:var(--muted);font-size:12px}.task-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.task-filters .field{min-width:130px}.task-notice{padding:10px 12px;border-radius:10px;background:#f2f6fc;color:#425575;font-size:11px;line-height:1.55;margin:10px 0}.task-notice.warn{background:#fff6e5;color:#805b18}@media(max-width:600px){.task-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.task-stat{padding:10px}.task-stat b{font-size:19px}.task-item{gap:8px}.task-actions{margin-top:8px}}
+
+.analytics-bar{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:11px}.analytics-bar-label{width:105px;flex:none;color:#52617a}.analytics-bar-track{height:10px;background:#eef1f6;border-radius:20px;overflow:hidden;flex:1}.analytics-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#3977c9,#d5a84f)}.analytics-bar-value{width:42px;text-align:right;font-weight:800;color:#33425e}.analytics-kpi-note{font-size:10px;color:var(--muted);margin-top:5px}.analytics-status-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}.analytics-status-row:last-child{border-bottom:0}.analytics-status-row b{font-size:14px}.analytics-table{width:100%;border-collapse:collapse}.analytics-table td,.analytics-table th{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:11px}.analytics-table th{background:#f5f7fb;color:#71809a}.analytics-empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){#analyticsView .grid2{grid-template-columns:1fr}.analytics-bar-label{width:82px;font-size:10px}.analytics-table{min-width:440px}}
 </style></head><body>
 <div class="shell">
 <aside class="sidebar"><div class="brand"><img class="brand-logo" src="assets/iimk-logo-transparent.png" alt="IIM Kozhikode logo"><div><b>EPGP18 BATCH</b><small>IIM Kozhikode · Quarter V</small></div></div>
@@ -44,6 +47,7 @@
 <button data-view="attendanceView"><span class="ico">📋</span><span class="navtxt">Attendance</span></button>
 <button data-view="events"><span class="ico">✨</span><span class="navtxt">Events & Tasks</span></button>
 <button data-view="tasksView"><span class="ico">✅</span><span class="navtxt">Academic Task Manager</span></button>
+<button id="analyticsNavButton" data-view="analyticsView" style="display:none"><span class="ico">📈</span><span class="navtxt">Analytics Dashboard</span></button>
 <button data-view="students"><span class="ico">👥</span><span class="navtxt">My Local Student Notes</span></button>
 <button data-view="community"><span class="ico">🌐</span><span class="navtxt">Cohort Directory & Login</span></button>
 
@@ -294,6 +298,22 @@
  </div>
 </section>
 
+<section class="view" id="analyticsView">
+ <div class="hero"><span class="tag">📈 ADMINISTRATOR INSIGHTS</span><h2>EPGP-18 Analytics Dashboard</h2><p>Monitor cohort participation, course enrolments and academic task progress using data available in the Planner.</p><div class="row" style="margin-top:15px"><button class="btn gold" onclick="loadAnalyticsDashboard()">↻ Refresh analytics</button><span class="pill" id="analyticsUpdated">Awaiting data</span></div></div>
+ <div class="task-notice">Analytics are based on shared cohort profiles, course enrolments and academic tasks. Attendance is currently stored locally on each participant’s device, so cohort-wide attendance statistics are not included.</div>
+ <div class="stats" id="analyticsStats">
+  <div class="stat"><span class="symbol">👥</span><strong id="anUsers">—</strong><span>Registered cohort profiles</span></div>
+  <div class="stat"><span class="symbol">📚</span><strong id="anEnrollments">—</strong><span>Course enrolments</span></div>
+  <div class="stat"><span class="symbol">📝</span><strong id="anTasks">—</strong><span>Visible academic tasks</span></div>
+  <div class="stat"><span class="symbol">✅</span><strong id="anCompletion">—</strong><span>Task completion rate</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><div class="panelhead"><div><h3>📊 Course enrolment by track</h3><div class="sub">Shared enrolment records across the cohort</div></div></div><div id="analyticsTracks"></div></div>
+  <div class="panel"><div class="panelhead"><div><h3>🎯 Task status overview</h3><div class="sub">Tasks visible to your administrator account</div></div></div><div id="analyticsTaskStatus"></div></div>
+ </div>
+ <div class="panel"><div class="panelhead"><div><h3>🔥 Most selected courses</h3><div class="sub">Top courses by number of participant enrolments</div></div></div><div id="analyticsCourses" class="tablewrap"></div></div>
+ <div class="panel"><div class="panelhead"><div><h3>👥 Cohort participation</h3><div class="sub">Profile completion and course-selection participation</div></div></div><div id="analyticsParticipation"></div></div>
+</section>
 <section class="view" id="tasksView">
  <div class="hero"><span class="tag">📚 ACADEMIC PRODUCTIVITY</span><h2>Academic Task Manager</h2><p>Track assignments, quizzes, examinations, projects and academic activities in one place. Personal tasks stay private; official cohort tasks are shared.</p><div class="row" style="margin-top:16px"><button class="btn gold" onclick="openTaskModal()">＋ Add task</button><button class="btn" style="background:#ffffff20" onclick="loadAcademicTasks()">↻ Refresh</button><button class="btn" style="background:#ffffff20" onclick="enableTaskNotifications()">🔔 Enable alerts</button></div></div>
  <div id="taskAuthNotice" class="task-notice warn">Sign in with your @iimk.ac.in account to sync tasks securely across devices.</div>
@@ -459,7 +479,7 @@ function enableScheduleNotifications(){
     else if(status)status.textContent='Permission was not granted. The in-planner alert remains active.';
   }).catch(()=>{if(status)status.textContent='Notification permission could not be requested. The in-planner alert remains active.';});
 }
-function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));const titles={dashboard:'Your Quarter V at a glance',courses:'Explore your Quarter V subjects',calendarView:'My personalised calendar',attendanceView:'My class attendance',events:'Events & academic reminders',tasksView:'Academic Task Manager',students:'Student directory'};$('pageTitle').textContent=titles[id];if(id==='calendarView')renderCalendar();if(id==='attendanceView')renderAttendance();if(id==='events')renderEvents();if(id==='tasksView'){loadAcademicTasks();}if(id==='students')renderStudents();if(id==='courses')renderCourses();if(id==='community')initCommunity();window.scrollTo(0,0)}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));const titles={dashboard:'Your Quarter V at a glance',courses:'Explore your Quarter V subjects',calendarView:'My personalised calendar',attendanceView:'My class attendance',events:'Events & academic reminders',tasksView:'Academic Task Manager',analyticsView:'Analytics Dashboard',students:'Student directory'};$('pageTitle').textContent=titles[id];if(id==='calendarView')renderCalendar();if(id==='attendanceView')renderAttendance();if(id==='events')renderEvents();if(id==='tasksView'){loadAcademicTasks();}if(id==='analyticsView'){loadAnalyticsDashboard();}if(id==='students')renderStudents();if(id==='courses')renderCourses();if(id==='community')initCommunity();window.scrollTo(0,0)}
 
 // Attendance register: intentionally local-first; does not assume an unverified Supabase table/schema.
 const ATT_KEY='iimk_q5_attendance_v1';
@@ -1083,7 +1103,60 @@ if(window.supabase){/* SDK loaded */}
 function init(){populateCourseSelects();renderDashboard();renderCourses();renderCalendar();renderEvents();renderStudents()}
 init();
 maybeNotifyScheduleChange();
-if(cloudConfigured()){cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);cloud.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;renderAuthState();if(cloudUser){loadAcademicHistory();loadMyCloudProfile();loadCohortDirectory().then(()=>{const pending=sessionStorage.getItem('epgp18_pending_course');if(pending){const c=courseMeta.find(x=>courseId(x)===pending);if(c){$('rosterTrack').value=String(c.track);$('rosterCourse').value=pending;}sessionStorage.removeItem('epgp18_pending_course');renderCloudRoster();}});subscribeCloud();if($('tasksView')?.classList.contains('active'))loadAcademicTasks();}});}
+if(cloudConfigured()){
+ cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ cloud.auth.onAuthStateChange((_event,session)=>{
+  cloudUser=session?.user||null;
+  renderAuthState();
+  if(cloudUser){
+   loadAcademicHistory();
+   loadMyCloudProfile();
+   loadCohortDirectory().then(()=>{
+    const pending=sessionStorage.getItem('epgp18_pending_course');
+    if(pending){
+     const c=courseMeta.find(x=>courseId(x)===pending);
+     if(c){$('rosterTrack').value=String(c.track);$('rosterCourse').value=pending;}
+     sessionStorage.removeItem('epgp18_pending_course');
+     renderCloudRoster();
+    }
+   });
+   subscribeCloud();
+   // Refresh administrator privileges whenever an authenticated session is restored or changed.
+   refreshAdminAccess().then(()=>{
+    if($('tasksView')?.classList.contains('active'))loadAcademicTasks();
+   });
+  }else{
+   taskIsAdmin=false;
+   const option=$('taskCohortOption');
+   if(option)option.disabled=true;
+   const analyticsNav=$('analyticsNavButton');if(analyticsNav)analyticsNav.style.display='none';
+  }
+ });
+}
+
+// Verify the signed-in user's administrator role from the protected app_admins table.
+async function refreshAdminAccess(){
+ taskIsAdmin=false;
+ const cohortOption=$('taskCohortOption');
+ if(cohortOption)cohortOption.disabled=true;
+ if(!cloud||!cloudUser)return false;
+ try{
+  const {data,error}=await cloud.from('app_admins')
+   .select('role').eq('user_id',cloudUser.id).maybeSingle();
+  if(error)throw error;
+  taskIsAdmin=data?.role==='admin';
+  if(cohortOption)cohortOption.disabled=!taskIsAdmin;
+  const analyticsNav=$('analyticsNavButton');if(analyticsNav)analyticsNav.style.display=taskIsAdmin?'flex':'none';
+  if(!taskIsAdmin&&$('analyticsView')?.classList.contains('active'))showView('dashboard');
+  return taskIsAdmin;
+ }catch(error){
+  console.error('Administrator verification failed:',error);
+  taskIsAdmin=false;
+  if(cohortOption)cohortOption.disabled=true;
+  const analyticsNav=$('analyticsNavButton');if(analyticsNav)analyticsNav.style.display='none';
+  return false;
+ }
+}
 
 // Academic Task Manager — cloud-backed, RLS-protected.
 window.academicTasksCache = [];
@@ -1199,14 +1272,49 @@ async function loadAcademicTasks(){
  if(!cloudUser){$('taskSyncStatus').textContent='Sign in required';$('taskAuthNotice').style.display='block';host.innerHTML='<div class="task-empty">Sign in with your @iimk.ac.in account under Cohort Directory & Login to access your tasks.</div>';return;}
  $('taskAuthNotice').style.display='none';$('taskSyncStatus').textContent='Syncing…';
  try{
-  const {data:adminRow,error:adminErr}=await cloud.from('app_admins').select('role').eq('user_id',cloudUser.id).maybeSingle();
-  if(adminErr)throw adminErr;taskIsAdmin=!!adminRow;$('taskCohortOption').disabled=!taskIsAdmin;
+  await refreshAdminAccess();
   const {data,error}=await cloud.from('academic_tasks').select('*').order('due_at',{ascending:true});if(error)throw error;
   academicTasks=data||[];window.academicTasksCache=academicTasks;const taskIds=academicTasks.map(t=>t.id);taskAssignmentsCache=[];if(taskIds.length){const {data:assignments,error:assignmentError}=await cloud.from('task_assignees').select('*').in('task_id',taskIds);if(assignmentError)console.warn('Could not load individual task assignments:',assignmentError.message);else taskAssignmentsCache=assignments||[];}taskSubtasksCache=[];if(taskIds.length){const {data:subs,error:subErr}=await cloud.from('task_subtasks').select('*').in('task_id',taskIds).order('created_at');if(subErr)console.warn('Could not load subtasks:',subErr.message);else taskSubtasksCache=subs||[];}$('taskSyncStatus').textContent='Synced';await loadAcademicTaskGroups();
   $('taskListSub').textContent=taskIsAdmin?'Personal, official cohort and group tasks · Administrator access':'Your personal, official cohort and group tasks';
   renderAcademicTasks();if(typeof renderCalendar==='function'&&$('calendarView')?.classList.contains('active'))renderCalendar();
   await checkTaskReminders();
  }catch(err){$('taskSyncStatus').textContent='Sync error';host.innerHTML=`<div class="task-empty">Unable to load tasks: ${taskEsc(err.message||err)}<br><br>Check that the planner is signed in and the Academic Task Manager tables are available.</div>`;}
+}
+async function loadAnalyticsDashboard(){
+ const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+ if(!cloudUser||!cloud){put('analyticsUpdated','Sign in required');return;}
+ put('analyticsUpdated','Loading…');
+ try{
+  const isAdmin=await refreshAdminAccess();
+  if(!isAdmin){put('analyticsUpdated','Administrator access required');return;}
+  const [profilesRes,enrollRes,tasksRes]=await Promise.all([
+   cloud.from('cohort_profiles').select('id,full_name,roll_number,section,updated_at'),
+   cloud.from('course_enrollments').select('user_id,course_id,track,course_code,course_name'),
+   cloud.from('academic_tasks').select('id,title,status,task_scope,due_at,created_at')
+  ]);
+  if(profilesRes.error)throw new Error('Cohort profiles: '+profilesRes.error.message);
+  if(enrollRes.error)throw new Error('Course enrolments: '+enrollRes.error.message);
+  if(tasksRes.error)throw new Error('Academic tasks: '+tasksRes.error.message);
+  const profiles=profilesRes.data||[],enrollments=enrollRes.data||[],tasks=tasksRes.data||[];
+  const enrolledUsers=new Set(enrollments.map(x=>x.user_id));
+  const done=tasks.filter(t=>['completed','submitted'].includes(t.status)).length;
+  const open=tasks.filter(t=>!['completed','submitted','cancelled'].includes(t.status)).length;
+  const overdue=tasks.filter(t=>t.due_at&&new Date(t.due_at)<new Date()&&!['completed','submitted','cancelled'].includes(t.status)).length;
+  put('anUsers',profiles.length.toLocaleString('en-IN'));
+  put('anEnrollments',enrollments.length.toLocaleString('en-IN'));
+  put('anTasks',tasks.length.toLocaleString('en-IN'));
+  put('anCompletion',tasks.length?Math.round(done/tasks.length*100)+'%':'—');
+  const tracks=[0,1,2,3,4,5].map(n=>({name:n===0?'Common':`Track ${n}`,count:enrollments.filter(e=>Number(e.track)===n).length}));
+  const maxTrack=Math.max(1,...tracks.map(x=>x.count));
+  $('analyticsTracks').innerHTML=tracks.map(x=>`<div class="analytics-bar"><span class="analytics-bar-label">${x.name}</span><div class="analytics-bar-track"><div class="analytics-bar-fill" style="width:${x.count/maxTrack*100}%"></div></div><span class="analytics-bar-value">${x.count}</span></div>`).join('');
+  $('analyticsTaskStatus').innerHTML=[['Completed / submitted',done],['Open / in progress',open],['Overdue',overdue],['Official cohort tasks',tasks.filter(t=>t.task_scope==='cohort').length]].map(([label,n])=>`<div class="analytics-status-row"><span>${label}</span><b>${n}</b></div>`).join('');
+  const byCourse=new Map();enrollments.forEach(e=>{const key=e.course_id||e.course_code||'Unknown';const old=byCourse.get(key)||{name:e.course_name||e.course_code||key,code:e.course_code||'',count:0};old.count++;byCourse.set(key,old)});
+  const top=[...byCourse.values()].sort((a,b)=>b.count-a.count).slice(0,12);
+  $('analyticsCourses').innerHTML=top.length?`<table class="analytics-table"><thead><tr><th>Course</th><th>Code</th><th>Participants</th></tr></thead><tbody>${top.map(x=>`<tr><td>${taskEsc(x.name)}</td><td>${taskEsc(x.code||'—')}</td><td><b>${x.count}</b></td></tr>`).join('')}</tbody></table>`:'<div class="analytics-empty">No shared course enrolments found yet.</div>';
+  const withCourses=enrolledUsers.size,without=Math.max(0,profiles.length-withCourses),profileComplete=profiles.filter(p=>p.full_name&&p.roll_number).length;
+  $('analyticsParticipation').innerHTML=[['Profiles with name and roll number',profileComplete,profiles.length],['Students with at least one course selected',withCourses,profiles.length],['Students without a course enrolment',without,profiles.length]].map(([label,n,total])=>`<div class="analytics-bar"><span class="analytics-bar-label" style="width:190px">${label}</span><div class="analytics-bar-track"><div class="analytics-bar-fill" style="width:${total?n/total*100:0}%"></div></div><span class="analytics-bar-value">${n}/${total}</span></div>`).join('');
+  put('analyticsUpdated','Updated '+new Date().toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}));
+ }catch(error){console.error('Analytics dashboard error:',error);put('analyticsUpdated','Could not load');['analyticsTracks','analyticsTaskStatus','analyticsCourses','analyticsParticipation'].forEach(id=>{const el=$(id);if(el)el.innerHTML=`<div class="analytics-empty">${taskEsc(error.message||error)}</div>`;});}
 }
 function renderGroupAssignmentTracker(){
  const host=$('groupAssignmentTracker');if(!host)return;

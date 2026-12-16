@@ -907,12 +907,37 @@ $('studentCourseFilter').onchange=renderStudents;
 function escHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function cloudMsg(message){$('cloudSaveMsg').textContent=message}
 function initCommunity(){
- if(!cloudConfigured()){ $('cloudStatus').textContent='Setup required';$('cloudStatus').style.background='#fff2dc';$('authStatus').textContent='Connect the shared cloud database first';return; }
- if(!cloud) cloud=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
- cloud.auth.getSession().then(({data})=>{cloudUser=data.session?.user||null;renderAuthState();if(cloudUser){loadMyCloudProfile();loadCohortDirectory();subscribeCloud();}});
-}
-function renderAuthState(){
- const signed=!!cloudUser;$('authBox').style.display=signed?'none':'block';$('signedBox').style.display=signed?'block':'none';
+  if(!cloudConfigured()){
+    $('cloudStatus').textContent='Setup required';
+    $('cloudStatus').style.background='#fff2dc';
+    $('authStatus').textContent='Connect the shared cloud database first';
+    return;
+  }
+
+  if(!cloud){
+    cloud=window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+  }
+
+  cloud.auth.getSession().then(async ({data,error})=>{
+    if(error){
+      console.error('Session restoration error:',error);
+      return;
+    }
+
+    cloudUser=data.session?.user||null;
+    renderAuthState();
+
+    if(cloudUser){
+      await refreshAdminAccess();
+      await loadMyCloudProfile();
+      await loadCohortDirectory();
+      subscribeCloud();
+    }
+  });
+} const signed=!!cloudUser;$('authBox').style.display=signed?'none':'block';$('signedBox').style.display=signed?'block':'none';
  $('authStatus').textContent=signed?'Signed in · Cohort profile active':'Sign in to join the shared directory';$('cloudStatus').textContent=signed?'Connected':'Awaiting sign-in';if(signed)$('signedEmail').textContent=cloudUser.email||'Signed-in student';
 }
 async function sendEmailOtp(){
