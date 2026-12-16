@@ -322,8 +322,17 @@
    <div class="stat"><span class="symbol">🔐</span><strong id="trafficSignedIn">—</strong><span>Signed-in visitors</span></div>
   </div>
   <div class="sub" id="trafficUpdated" style="margin-bottom:10px">Traffic tracking is being configured.</div>
+  <div class="grid2" style="margin-top:12px">
+   <div class="panel"><div class="panelhead"><div><h3>📈 Active visitors</h3><div class="sub">Estimated unique browsers in each period</div></div></div>
+    <div class="analytics-status-row"><span>Last 7 days</span><b id="trafficActive7">—</b></div>
+    <div class="analytics-status-row"><span>Last 30 days</span><b id="trafficActive30">—</b></div>
+    <div class="analytics-status-row"><span>Average page views per browser-day</span><b id="trafficViewsPerDay">—</b></div>
+   </div>
+   <div class="panel"><div class="panelhead"><div><h3>🧭 Most visited sections</h3><div class="sub">Ranked by recorded page views</div></div></div><div id="trafficSections"></div></div>
+  </div>
   <div id="trafficDaily"></div>
-  <div class="task-notice" style="margin-top:12px">A unique browser is counted using a random ID stored in that browser. One person using multiple browsers/devices may be counted more than once. No IP addresses are collected. Historical visits from before tracking was enabled cannot be reconstructed.</div>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn light small" onclick="exportWebsiteTraffic()">⬇ Export traffic CSV</button></div>
+  <div class="task-notice" style="margin-top:12px">A unique browser is counted using a random ID stored in that browser. Active visitors are browser identifiers, not verified people. Average page views per browser-day is an engagement estimate, not a measured session duration. No IP addresses are collected. Historical visits from before tracking was enabled cannot be reconstructed.</div>
  </div>
 </section>
 <section class="view" id="tasksView">
@@ -523,12 +532,36 @@ async function loadWebsiteTraffic(){
   put('trafficUnique',unique.size.toLocaleString('en-IN'));
   put('trafficToday',todayUnique.size.toLocaleString('en-IN'));
   put('trafficSignedIn',signedIn.size.toLocaleString('en-IN'));
+  const cutoff7=Date.now()-7*86400000,cutoff30=Date.now()-30*86400000;
+  const recent7=rows.filter(x=>new Date(x.created_at).getTime()>=cutoff7);
+  const recent30=rows.filter(x=>new Date(x.created_at).getTime()>=cutoff30);
+  put('trafficActive7',new Set(recent7.map(x=>x.visitor_id).filter(Boolean)).size.toLocaleString('en-IN'));
+  put('trafficActive30',new Set(recent30.map(x=>x.visitor_id).filter(Boolean)).size.toLocaleString('en-IN'));
+  const browserDays=new Set(rows.filter(x=>x.visitor_id).map(x=>x.visitor_id+'|'+new Date(x.created_at).toLocaleDateString('en-CA'))).size;
+  put('trafficViewsPerDay',browserDays?(rows.length/browserDays).toFixed(1):'0.0');
+  const sectionCounts={};
+  rows.forEach(x=>{const name=String(x.section||'Other').slice(0,80);sectionCounts[name]=(sectionCounts[name]||0)+1;});
+  const topSections=Object.entries(sectionCounts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const sectionHost=$('trafficSections');
+  if(sectionHost)sectionHost.innerHTML=topSections.length?topSections.map(([name,count])=>`<div class="analytics-status-row"><span>${escHtml(name)}</span><b>${count.toLocaleString('en-IN')}</b></div>`).join(''):'<div class="analytics-empty">No section visits recorded yet.</div>';
   const days=[];
   for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=d.toLocaleDateString('en-CA');const dayRows=rows.filter(x=>new Date(x.created_at).toLocaleDateString('en-CA')===key);days.push({label:d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'}),views:dayRows.length,visitors:new Set(dayRows.map(x=>x.visitor_id).filter(Boolean)).size});}
   const max=Math.max(1,...days.map(d=>d.views));
   host.innerHTML='<div class="sub" style="font-weight:700;margin:6px 0 10px">Daily page views · last 7 days</div>'+days.map(d=>`<div class="analytics-bar"><span class="analytics-bar-label">${d.label}</span><div class="analytics-bar-track"><div class="analytics-bar-fill" style="width:${d.views/max*100}%"></div></div><span class="analytics-bar-value">${d.views}</span><span class="analytics-bar-value" title="Unique browsers">${d.visitors} users</span></div>`).join('');
+  window.plannerTrafficRows=rows;
   put('trafficUpdated','Updated '+now.toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})+' · '+rows.length.toLocaleString('en-IN')+' page-view events loaded');
  }catch(error){console.error('Website traffic analytics error:',error);put('trafficUpdated','Could not load traffic: '+(error.message||error));if(host)host.innerHTML='<div class="analytics-empty">Check the planner_analytics_events table and its administrator SELECT policy.</div>';}
+}
+
+
+function exportWebsiteTraffic(){
+ const rows=window.plannerTrafficRows||[];
+ if(!rows.length){toast('No traffic data available to export');return;}
+ const header=['created_at','section','visitor_id','user_id','event_name'];
+ const csv=[header.join(','),...rows.map(r=>header.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\r\\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='epgp18-website-traffic.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 
 function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));const titles={dashboard:'Your Quarter V at a glance',courses:'Explore your Quarter V subjects',calendarView:'My personalised calendar',attendanceView:'My class attendance',events:'Events & academic reminders',tasksView:'Academic Task Manager',analyticsView:'Analytics Dashboard',students:'Student directory'};$('pageTitle').textContent=titles[id];if(id==='calendarView')renderCalendar();if(id==='attendanceView')renderAttendance();if(id==='events')renderEvents();if(id==='tasksView'){loadAcademicTasks();}if(id==='analyticsView'){loadAnalyticsDashboard();loadWebsiteTraffic();}if(id!==lastTrackedView){lastTrackedView=id;trackPlannerPageView(id);}if(id==='students')renderStudents();if(id==='courses')renderCourses();if(id==='community')initCommunity();window.scrollTo(0,0)}
