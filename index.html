@@ -111,7 +111,7 @@
  <div class="workspace-inner">
   <div class="portal-kicker" style="color:#9a7a3c">EPGP WORKSPACE</div><h1 id="workspaceTitle">Welcome to EPGP</h1><p id="workspaceSubtitle" class="portal-note"></p>
   <div id="workspaceContent"></div>
-  <div class="portal-actions"><button id="workspaceContinue" type="button">Open my workspace</button><button class="alt" id="workspaceSignOut" type="button">Sign out</button></div>
+  <div class="portal-actions"><button id="workspaceContinue" type="button">Open my workspace</button><button class="alt" id="workspaceConnect" type="button">Connect EPGP</button><button class="alt" id="workspaceSignOut" type="button">Sign out</button></div>
  </div>
 </div>
 <div class="shell" style="display:none">
@@ -127,6 +127,7 @@
 <button id="analyticsNavButton" data-view="analyticsView" style="display:none"><span class="ico">📈</span><span class="navtxt">Analytics Dashboard</span></button>
 <button data-view="students"><span class="ico">👥</span><span class="navtxt">My Local Student Notes</span></button>
 <button data-view="community"><span class="ico">🌐</span><span class="navtxt">Cohort Directory & Login</span></button>
+<button data-view="connectEpgpView"><span class="ico">🔗</span><span class="navtxt">Connect EPGP</span></button>
 
 <button type="button" onclick="window.open('https://grade.iimk.ac.in','_blank')"><span class="ico">🎓</span><span class="navtxt">IIMK Grade Portal</span></button>
 <button type="button"
@@ -137,7 +138,7 @@
 </nav><div class="navlabel">DATA & EXPORT</div><nav class="nav"><button id="exportXlsx"><span class="ico">📊</span><span class="navtxt">Export Excel</span></button><button id="exportPdf"><span class="ico">📄</span><span class="navtxt">Export PDF</span></button></nav><div class="sidefoot">Designed for EPGP-18<br>12 Dec 2026 — 26 Mar 2027</div></aside>
 <main class="main">
 <div class="batch-masthead"><img class="mast-logo" src="assets/iimk-logo-transparent.png" alt="IIM Kozhikode emblem"><div><div class="mast-kicker">Indian Institute of Management Kozhikode</div><h2>EPGP18 BATCH</h2><p>Executive Post Graduate Programme · Quarter V</p></div></div>
-<header class="topbar"><div><div class="eyebrow">IIM Kozhikode · Executive Post Graduate Programme</div><h1 id="pageTitle">Your Quarter V at a glance</h1></div><div class="profile"><div class="avatar">AK</div><span>My Study Planner</span></div></header>
+<header class="topbar"><div><div class="eyebrow">IIM Kozhikode · Executive Post Graduate Programme</div><h1 id="pageTitle">Your Quarter V at a glance</h1></div><div class="profile"><div class="avatar">AK</div><span>My Study Planner</span><button class="btn" style="margin-left:8px;padding:8px 12px" onclick="showView('connectEpgpView')">Connect EPGP ↗</button></div></header>
 <section class="view active" id="dashboard">
 <div class="hero"><span class="tag">✨ YOUR PERSONAL ACADEMIC COMMAND CENTRE</span><h2>Plan smarter. Learn better.</h2><p>One place for your IIMK Quarter V courses, class schedule, academic events and cohort connections. Select your courses and build a calendar that is truly yours.</p><div class="row" style="margin-top:17px"><button class="btn gold" onclick="showView('courses')">Choose my courses →</button><button class="btn" style="background:#ffffff20" onclick="showView('calendarView')">Open calendar</button></div></div>
  
@@ -423,6 +424,25 @@
   <div id="academicTaskList"><div class="task-empty">Sign in to load your academic tasks.</div></div>
  </div>
  <div class="panel"><div class="panelhead"><div><h3>Task management guide</h3><div class="sub">How task deadlines are represented</div></div></div><div class="task-notice">Official deadlines are published by the administrator and must not be changed by participants. You can create separate personal preparation deadlines. Assignment deadlines remain faculty-defined; exam dates should follow the latest official IIMK schedule.</div><div class="task-notice">Reminder records can be created for 7 days, 3 days, 1 day and the due date. In this first integration, reminders are checked while the planner is open; reliable background push delivery requires a separate push service/worker configuration.</div></div>
+
+<section class="view" id="connectEpgpView">
+ <div class="hero"><span class="tag">🌐 ALL COHORTS · ONE COMMUNITY</span><h2>Connect EPGP</h2><p>Build meaningful connections across EPGP batches. Discover peers, learn from alumni, attend community events and explore career opportunities.</p></div>
+ <div class="stats">
+  <div class="stat"><div class="symbol">👥</div><strong>Directory</strong><span>Students and alumni across cohorts</span></div>
+  <div class="stat"><div class="symbol">✨</div><strong>Events</strong><span>Upcoming events and reunions</span></div>
+  <div class="stat"><div class="symbol">🤝</div><strong>Mentorship</strong><span>Mentor and mentee connections</span></div>
+  <div class="stat"><div class="symbol">💼</div><strong>Careers</strong><span>Jobs, referrals and projects</span></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><div class="panelhead"><div><h3>Member directory</h3><div class="sub">Find EPGP peers across cohorts</div></div><span class="pill">Coming next</span></div><p class="sub">Search by name, batch, industry, organisation, location or expertise. Members will control which profile details are visible.</p><div class="row"><input class="field" disabled placeholder="Search members by name, batch or industry"><button class="btn" type="button" disabled>Search</button></div></div>
+  <div class="panel"><div class="panelhead"><div><h3>Upcoming events</h3><div class="sub">Community sessions, reunions and networking</div></div><span class="pill">Coming next</span></div><p class="sub">A shared calendar of EPGP events, with registration, reminders and event hosts.</p></div>
+  <div class="panel"><div class="panelhead"><div><h3>Mentorship programme</h3><div class="sub">Connect experienced alumni with students</div></div><span class="pill">Coming next</span></div><p class="sub">Mentor profiles, expertise tags, requests, matching and session tracking.</p></div>
+  <div class="panel"><div class="panelhead"><div><h3>Jobs and referrals</h3><div class="sub">Career opportunities shared by the network</div></div><span class="pill">Coming next</span></div><p class="sub">Post vacancies, share referrals, discover projects and follow application status.</p></div>
+  <div class="panel"><div class="panelhead"><div><h3>Groups and communities</h3><div class="sub">Industry, interest and cohort groups</div></div><span class="pill">Coming next</span></div><p class="sub">Join sector groups, participate in discussions and organise peer learning.</p></div>
+  <div class="panel"><div class="panelhead"><div><h3>Messages and introductions</h3><div class="sub">Start meaningful professional conversations</div></div><span class="pill">Coming next</span></div><p class="sub">Private member messaging, connection requests and introduction workflows.</p></div>
+ </div>
+ <div class="panel"><h3>Network access and privacy</h3><p class="sub">Connect EPGP is intended for verified EPGP students and alumni. Member directory fields, contact information and career details will be visibility-controlled. Registration alone does not grant verified network access.</p></div>
+</section>
 </section>
 </main></div>
 <div class="modalback" id="eventModal"><div class="modal"><div class="panelhead"><h3>✨ Add calendar event</h3><button class="btn light small" onclick="closeModal('eventModal')">✕</button></div><form id="eventForm"><div class="formgrid"><div class="formgroup wide"><label>Event title</label><input name="title" required placeholder="e.g. Strategy case submission"></div><div class="formgroup"><label>Event type</label><select name="type"><option>Assignment</option><option>Exam / Quiz</option><option>Group meeting</option><option>Personal</option><option>Reminder</option></select></div><div class="formgroup"><label>Date</label><input type="date" name="date" required></div><div class="formgroup"><label>Start time (optional)</label><input name="time" placeholder="e.g. 7:00 PM"></div><div class="formgroup"><label>Related course</label><select name="course" id="eventCourse"><option value="">General</option></select></div><div class="formgroup wide"><label>Notes</label><textarea name="notes" placeholder="Details, venue, link or preparation notes"></textarea></div></div><div class="row" style="justify-content:flex-end;margin-top:17px"><button type="button" class="btn light" onclick="closeModal('eventModal')">Cancel</button><button class="btn gold">Save event</button></div></form></div></div>
@@ -641,7 +661,7 @@ function exportWebsiteTraffic(){
  a.href=url;a.download='epgp18-website-traffic.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 }
 
-function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));const titles={dashboard:'Your Quarter V at a glance',courses:'Explore your Quarter V subjects',calendarView:'My personalised calendar',attendanceView:'My class attendance',events:'Events & academic reminders',tasksView:'Academic Task Manager',analyticsView:'Analytics Dashboard',students:'Student directory'};$('pageTitle').textContent=titles[id];if(id==='calendarView')renderCalendar();if(id==='attendanceView')renderAttendance();if(id==='events')renderEvents();if(id==='tasksView'){loadAcademicTasks();}if(id==='analyticsView'){loadAnalyticsDashboard();loadWebsiteTraffic();}if(id!==lastTrackedView){lastTrackedView=id;trackPlannerPageView(id);}if(id==='students')renderStudents();if(id==='courses')renderCourses();if(id==='community')initCommunity();window.scrollTo(0,0)}
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===id));const titles={dashboard:'Your Quarter V at a glance',courses:'Explore your Quarter V subjects',calendarView:'My personalised calendar',attendanceView:'My class attendance',events:'Events & academic reminders',tasksView:'Academic Task Manager',analyticsView:'Analytics Dashboard',students:'Student directory',connectEpgpView:'Connect EPGP'};$('pageTitle').textContent=titles[id];if(id==='calendarView')renderCalendar();if(id==='attendanceView')renderAttendance();if(id==='events')renderEvents();if(id==='tasksView'){loadAcademicTasks();}if(id==='analyticsView'){loadAnalyticsDashboard();loadWebsiteTraffic();}if(id!==lastTrackedView){lastTrackedView=id;trackPlannerPageView(id);}if(id==='students')renderStudents();if(id==='courses')renderCourses();if(id==='community')initCommunity();window.scrollTo(0,0)}
 
 // Attendance register: intentionally local-first; does not assume an unverified Supabase table/schema.
 const ATT_KEY='iimk_q5_attendance_v1';
@@ -1977,6 +1997,7 @@ window.hubDownloadResource=async function(id){
   }
  }
  $("workspaceContinue").addEventListener("click",()=>{const role=sessionStorage.getItem("epgp_account_type"),cohort=sessionStorage.getItem("epgp_cohort");if(role==="student"&&cohort==="EPGP-18"){$("epgpWorkspace").classList.add("portal-hidden");document.querySelector(".shell").style.display="flex";if(typeof showView==="function")showView("dashboard");}else{status("workspaceSubtitle","Your selected workspace is being built in this development release. Your verified account is active.");}});
+ $("workspaceConnect").addEventListener("click",()=>{const role=sessionStorage.getItem("epgp_account_type");if(role==="student"&&sessionStorage.getItem("epgp_cohort")==="EPGP-18"){$("epgpWorkspace").classList.add("portal-hidden");document.querySelector(".shell").style.display="flex";showView("connectEpgpView");}else{status("workspaceSubtitle","Connect EPGP network modules are being built for the next release.");}});
  $("workspaceSignOut").addEventListener("click",async()=>{try{if(client)await client.auth.signOut();sessionStorage.removeItem("epgp_account_type");sessionStorage.removeItem("epgp_cohort");sessionStorage.removeItem("epgp_verified_email");$("epgpWorkspace").classList.add("portal-hidden");$("epgpPortal").classList.remove("portal-hidden");}catch(e){status("workspaceSubtitle",e.message);}});
  ready().auth.getSession().then(({data})=>{if(data.session?.user){const u=data.session.user,m=u.user_metadata||{};const role=m.account_type||"student",cohort=m.cohort||"EPGP-18";sessionStorage.setItem("epgp_account_type",role);sessionStorage.setItem("epgp_cohort",cohort);openWorkspace(role,cohort,u.email||"verified account");}}).catch(e=>status("portalLoginStatus",e.message));
 })();
