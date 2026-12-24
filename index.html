@@ -36,8 +36,85 @@
 
 .analytics-bar{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:11px}.analytics-bar-label{width:105px;flex:none;color:#52617a}.analytics-bar-track{height:10px;background:#eef1f6;border-radius:20px;overflow:hidden;flex:1}.analytics-bar-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#3977c9,#d5a84f)}.analytics-bar-value{width:42px;text-align:right;font-weight:800;color:#33425e}.analytics-kpi-note{font-size:10px;color:var(--muted);margin-top:5px}.analytics-status-row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}.analytics-status-row:last-child{border-bottom:0}.analytics-status-row b{font-size:14px}.analytics-table{width:100%;border-collapse:collapse}.analytics-table td,.analytics-table th{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:11px}.analytics-table th{background:#f5f7fb;color:#71809a}.analytics-empty{padding:20px;text-align:center;color:var(--muted);font-size:12px}
 @media(max-width:600px){#analyticsView .grid2{grid-template-columns:1fr}.analytics-bar-label{width:82px;font-size:10px}.analytics-table{min-width:440px}}
-</style></head><body>
-<div class="shell">
+</style>
+<style id="epgp-portal-styles">
+#epgpPortal{position:fixed;inset:0;z-index:10000;overflow:auto;background:#f4f6fb;color:#17233d;font-family:Inter,system-ui,sans-serif}
+#epgpPortal .portal-hero{min-height:360px;padding:34px clamp(20px,6vw,84px);display:flex;align-items:center;color:#fff;background:linear-gradient(90deg,rgba(9,22,44,.94),rgba(9,22,44,.55)),url('assets/iimk-campus.webp') center/cover}
+#epgpPortal .portal-brand{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+#epgpPortal .portal-brand img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:14px;padding:7px}
+#epgpPortal .portal-kicker{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f0d28b;font-weight:800}
+#epgpPortal h1{font-size:clamp(34px,5vw,58px);line-height:1.05;margin:12px 0;max-width:680px}
+#epgpPortal .portal-hero p{max-width:650px;color:#dce5f2;line-height:1.7}
+#epgpPortal .portal-main{max-width:1160px;margin:-36px auto 50px;padding:0 18px;position:relative}
+#epgpPortal .portal-card{background:#fff;border:1px solid #e5eaf2;border-radius:20px;padding:24px;box-shadow:0 18px 50px #13294a18}
+#epgpPortal .portal-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#epgpPortal .portal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+#epgpPortal button{border:0;border-radius:10px;padding:12px 17px;background:#142344;color:#fff;font-weight:750;cursor:pointer}
+#epgpPortal button.alt{background:#f0f3f8;color:#263b5c;border:1px solid #e2e8f1}
+#epgpPortal button.gold{background:#d5a84f;color:#17233d}
+#epgpPortal label{display:block;font-size:11px;font-weight:750;color:#52617a;margin:12px 0 5px}
+#epgpPortal input,#epgpPortal select{width:100%;padding:12px;border:1px solid #dfe5ee;border-radius:9px;background:#fff;color:#17233d}
+#epgpPortal .portal-note{font-size:12px;color:#71809a;line-height:1.6}
+#epgpPortal .portal-status{padding:10px 12px;background:#f4f7fb;border-radius:9px;margin-top:12px;font-size:12px;min-height:38px}
+#epgpPortal .portal-switch{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+#epgpPortal .portal-switch button.selected{background:#d5a84f;color:#17233d}
+#epgpPortal .portal-hidden{display:none!important}
+#epgpWorkspace{position:fixed;inset:0;z-index:10001;overflow:auto;background:#f4f6fb;padding:24px}
+#epgpWorkspace .workspace-inner{max-width:1000px;margin:5vh auto;background:#fff;border:1px solid #e5eaf2;border-radius:20px;padding:clamp(20px,5vw,48px);box-shadow:0 18px 50px #13294a18}
+#epgpWorkspace .workspace-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+#epgpWorkspace .workspace-tile{border:1px solid #e5eaf2;border-radius:13px;padding:16px;background:#fafbfd}
+@media(max-width:700px){#epgpPortal .portal-grid{grid-template-columns:1fr}#epgpPortal .portal-hero{min-height:310px;padding:24px 20px}#epgpPortal .portal-brand img{width:60px;height:60px}#epgpWorkspace .workspace-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head><body>
+
+<div id="epgpPortal">
+ <section class="portal-hero"><div>
+  <div class="portal-brand"><img src="assets/iimk-logo-transparent.png" alt="IIM Kozhikode logo"><div><div class="portal-kicker">Indian Institute of Management Kozhikode</div><strong>Executive Post Graduate Programme</strong></div></div>
+  <div class="portal-kicker">One network · Every cohort · Lifelong connections</div>
+  <h1>Welcome to the EPGP community.</h1>
+  <p>Your academic planner and professional network in one place. Connect with students and alumni across EPGP batches, access your cohort workspace, and stay connected beyond the classroom.</p>
+ </div></section>
+ <main class="portal-main"><div class="portal-grid">
+  <section class="portal-card">
+   <div class="portal-kicker">EPGP PLANNER</div><h2 style="margin:8px 0">Sign in to continue</h2>
+   <p class="portal-note">Choose your account type and cohort. We will send a one-time verification code to your email.</p>
+   <div class="portal-switch" id="portalLoginRoles"><button class="selected" data-role="student" type="button">Student</button><button class="alt" data-role="alumni" type="button">Alumni</button></div>
+   <div id="portalLoginCohort"><label for="portalLoginBatch">Student cohort</label><select id="portalLoginBatch"><option value="EPGP-18">EPGP-18</option><option value="EPGP-19">EPGP-19</option></select></div>
+   <label for="portalLoginEmail">Email address</label><input id="portalLoginEmail" type="email" autocomplete="email" placeholder="Enter your registered email">
+   <div id="portalOtpArea" class="portal-hidden"><label for="portalLoginOtp">Email verification code</label><input id="portalLoginOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code from your email"></div>
+   <div class="portal-actions"><button id="portalSendOtp" type="button">Send login code</button><button id="portalVerifyOtp" class="gold portal-hidden" type="button">Verify & sign in</button></div>
+   <div id="portalLoginStatus" class="portal-status" role="status">Select your account type to begin.</div>
+  </section>
+  <section class="portal-card">
+   <div class="portal-kicker">JOIN THE NETWORK</div><h2 style="margin:8px 0">Create your EPGP account</h2>
+   <p class="portal-note">Register as a current student or an alumnus. Your cohort and professional details help members find and connect with you.</p>
+   <label for="portalRegRole">Register as</label><select id="portalRegRole"><option value="student">Student</option><option value="alumni">Alumni</option></select>
+   <div id="portalRegCohort"><label for="portalRegBatch">Student cohort</label><select id="portalRegBatch"><option value="EPGP-18">EPGP-18</option><option value="EPGP-19">EPGP-19</option></select></div>
+   <label for="portalRegName">Full name</label><input id="portalRegName" autocomplete="name" placeholder="As per IIMK records">
+   <label for="portalRegEmail">Email address</label><input id="portalRegEmail" type="email" autocomplete="email" placeholder="Email for verification">
+   <div class="portal-grid">
+    <div><label for="portalRegBatchYear">Batch / year</label><input id="portalRegBatchYear" placeholder="e.g. 2026–2027"></div>
+    <div><label for="portalRegRoll">Roll number (students)</label><input id="portalRegRoll" placeholder="e.g. EPGP/18/119"></div>
+   </div>
+   <div class="portal-grid">
+    <div><label for="portalRegPhone">Mobile number</label><input id="portalRegPhone" type="tel" autocomplete="tel" placeholder="+91"></div>
+    <div><label for="portalRegCompany">Current organisation</label><input id="portalRegCompany" placeholder="Company / organisation"></div>
+   </div>
+   <label for="portalRegDesignation">Designation</label><input id="portalRegDesignation" placeholder="Current role">
+   <label for="portalRegLinkedin">LinkedIn profile (optional)</label><input id="portalRegLinkedin" type="url" placeholder="https://www.linkedin.com/in/...">
+   <div class="portal-actions"><button class="gold" id="portalRegister" type="button">Register & send verification code</button></div>
+   <div id="portalRegStatus" class="portal-status" role="status">Registration details will be saved to your verified account after email confirmation.</div>
+  </section>
+ </div><p class="portal-note" style="text-align:center;margin:22px 0">EPGP Planner · IIM Kozhikode · Access is subject to account verification and cohort approval.</p></main>
+</div>
+<div id="epgpWorkspace" class="portal-hidden">
+ <div class="workspace-inner">
+  <div class="portal-kicker" style="color:#9a7a3c">EPGP WORKSPACE</div><h1 id="workspaceTitle">Welcome to EPGP</h1><p id="workspaceSubtitle" class="portal-note"></p>
+  <div id="workspaceContent"></div>
+  <div class="portal-actions"><button id="workspaceContinue" type="button">Open my workspace</button><button class="alt" id="workspaceSignOut" type="button">Sign out</button></div>
+ </div>
+</div>
+<div class="shell" style="display:none">
 <aside class="sidebar"><div class="brand"><img class="brand-logo" src="assets/iimk-logo-transparent.png" alt="IIM Kozhikode logo"><div><b>EPGP18 BATCH</b><small>IIM Kozhikode · Quarter V</small></div></div>
 <div class="navlabel">WORKSPACE</div><nav class="nav">
 <button class="active" data-view="dashboard"><span class="ico">▦</span><span class="navtxt">Batch Dashboard</span></button>
@@ -1840,4 +1917,68 @@ window.hubDownloadResource=async function(id){
 // V2 staging: service worker intentionally disabled to avoid affecting the live root app.
 
  </script>
+
+<script id="epgp-portal-controller">
+(function(){
+ const $=id=>document.getElementById(id);
+ const SUPABASE_URL="https://wkouqhuxuvifkobtzgak.supabase.co";
+ const SUPABASE_KEY="sb_publishable_wwfhNwec0dW_f7pPHlAthw_tbtfNJZg";
+ let client=null,loginRole="student",loginCohort="EPGP-18",pendingSignup=null,verifiedUser=null;
+ const status=(id,msg)=>{$(id).textContent=msg};
+ function ready(){if(!window.supabase)throw new Error("Authentication library did not load. Refresh and try again.");if(!client)client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);return client;}
+ function emailValid(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);}
+ function setRole(role){loginRole=role;document.querySelectorAll("#portalLoginRoles button").forEach(b=>b.classList.toggle("selected",b.dataset.role===role));$("portalLoginCohort").classList.toggle("portal-hidden",role!=="student");}
+ document.querySelectorAll("#portalLoginRoles button").forEach(b=>b.addEventListener("click",()=>setRole(b.dataset.role)));
+ $("portalRegRole").addEventListener("change",()=>{$("portalRegCohort").classList.toggle("portal-hidden",$("portalRegRole").value!=="student");$("portalRegRoll").parentElement.style.opacity=$("portalRegRole").value==="student"?"1":".55";});
+ async function sendOtp(email,role,cohort,meta,target){
+  if(!emailValid(email))throw new Error("Enter a valid email address.");
+  const c=ready();const {error}=await c.auth.signInWithOtp({email,options:{shouldCreateUser:true,data:{...meta,account_type:role,cohort:cohort||null,registration_source:"epgp_planner"}}});
+  if(error)throw error;
+  pendingSignup={email,role,cohort,meta,target};
+  $("portalOtpArea").classList.toggle("portal-hidden",target!=="login");
+  if(target==="register"){status("portalRegStatus","Verification code sent. After verifying, your registration details will be attached to your account.");}
+ }
+ $("portalSendOtp").addEventListener("click",async()=>{try{const cohort=loginRole==="student"?$("portalLoginBatch").value:null;status("portalLoginStatus","Sending verification code…");await sendOtp($("portalLoginEmail").value.trim().toLowerCase(),loginRole,cohort,{}, "login");$("portalOtpArea").classList.remove("portal-hidden");$("portalVerifyOtp").classList.remove("portal-hidden");status("portalLoginStatus","Code sent. Check your email, then enter the code here.");}catch(e){status("portalLoginStatus",e.message||"Unable to send code.");}});
+ $("portalRegister").addEventListener("click",async()=>{try{
+  const role=$("portalRegRole").value,cohort=role==="student"?$("portalRegBatch").value:null;
+  const meta={full_name:$("portalRegName").value.trim(),batch_year:$("portalRegBatchYear").value.trim(),roll_number:$("portalRegRoll").value.trim(),phone:$("portalRegPhone").value.trim(),company:$("portalRegCompany").value.trim(),designation:$("portalRegDesignation").value.trim(),linkedin_url:$("portalRegLinkedin").value.trim()};
+  if(!meta.full_name)throw new Error("Enter your full name.");
+  if(role==="student"&&!meta.roll_number)throw new Error("Enter your student roll number.");
+  const email=$("portalRegEmail").value.trim().toLowerCase();status("portalRegStatus","Sending verification code…");
+  await sendOtp(email,role,cohort,meta,"register");status("portalRegStatus","Code sent. Please use the login panel to enter the code and complete verification.");
+  $("portalLoginEmail").value=email;setRole(role);if(cohort)$("portalLoginBatch").value=cohort;$("portalLoginOtp").focus();
+ }catch(e){status("portalRegStatus",e.message||"Unable to start registration.");}});
+ $("portalVerifyOtp").addEventListener("click",async()=>{try{
+  const email=$("portalLoginEmail").value.trim().toLowerCase(),token=$("portalLoginOtp").value.trim();
+  if(!/^\d{6,8}$/.test(token))throw new Error("Enter the verification code from your email.");
+  const {data,error}=await ready().auth.verifyOtp({email,token,type:"email"});if(error)throw error;
+  verifiedUser=data.user||data.session?.user;if(!verifiedUser)throw new Error("Verification succeeded but no active session was returned.");
+  const p=pendingSignup&&pendingSignup.email===email?pendingSignup:null;
+  const role=p?.role||loginRole,cohort=p?.cohort||(role==="student"?$("portalLoginBatch").value:null),meta=p?.meta||{};
+  const {error:updateError}=await ready().auth.updateUser({data:{...meta,account_type:role,cohort:cohort||null,registration_source:"epgp_planner"}});
+  if(updateError)throw updateError;
+  sessionStorage.setItem("epgp_account_type",role);sessionStorage.setItem("epgp_cohort",cohort||"");sessionStorage.setItem("epgp_verified_email",email);
+  openWorkspace(role,cohort,email);
+ }catch(e){status("portalLoginStatus",e.message||"Verification failed.");}});
+ function openWorkspace(role,cohort,email){
+  $("epgpPortal").classList.add("portal-hidden");$("epgpWorkspace").classList.remove("portal-hidden");
+  $("workspaceTitle").textContent=role==="alumni"?"Welcome to Connect EPGP":cohort+" Student Workspace";
+  $("workspaceSubtitle").textContent="Signed in as "+email+". Your account type: "+(role==="alumni"?"Alumni":cohort)+".";
+  const content=$("workspaceContent");
+  if(role==="student"&&cohort==="EPGP-18"){
+   content.innerHTML='<p class="portal-note">Your existing EPGP-18 academic planner is ready. Your current course, calendar and attendance workspace remains the EPGP-18 destination.</p><div class="workspace-tile"><b>EPGP-18 Planner</b><p class="portal-note">Existing academic dashboard, course explorer, calendar, attendance and tasks.</p></div>';
+   $("workspaceContinue").textContent="Open EPGP-18 Planner";
+  }else if(role==="student"){
+   content.innerHTML='<p class="portal-note">Your EPGP-19 workspace is being prepared. The academic modules will be available with a blank course catalogue and calendar until the EPGP-19 schedule is added.</p><div class="workspace-grid"><div class="workspace-tile">📚<br><b>Courses</b><p class="portal-note">Awaiting cohort schedule</p></div><div class="workspace-tile">🗓️<br><b>Calendar</b><p class="portal-note">No sessions added yet</p></div><div class="workspace-tile">🌐<br><b>Connect EPGP</b><p class="portal-note">Shared student and alumni network</p></div></div>';
+   $("workspaceContinue").textContent="Enter EPGP-19 Workspace";
+  }else{
+   content.innerHTML='<p class="portal-note">Connect with EPGP students and alumni across cohorts.</p><div class="workspace-grid"><div class="workspace-tile">👥<br><b>Directory</b><p class="portal-note">Find EPGP members</p></div><div class="workspace-tile">✨<br><b>Events</b><p class="portal-note">Upcoming events and reunions</p></div><div class="workspace-tile">🤝<br><b>Mentorship</b><p class="portal-note">Mentor and mentee connections</p></div><div class="workspace-tile">💼<br><b>Jobs & referrals</b><p class="portal-note">Career opportunities</p></div><div class="workspace-tile">👥<br><b>Groups</b><p class="portal-note">Industry and cohort communities</p></div><div class="workspace-tile">📨<br><b>Messages</b><p class="portal-note">Member communication</p></div></div>';
+   $("workspaceContinue").textContent="Open Connect EPGP";
+  }
+ }
+ $("workspaceContinue").addEventListener("click",()=>{const role=sessionStorage.getItem("epgp_account_type"),cohort=sessionStorage.getItem("epgp_cohort");if(role==="student"&&cohort==="EPGP-18"){$("epgpWorkspace").classList.add("portal-hidden");document.querySelector(".shell").style.display="flex";if(typeof showView==="function")showView("dashboard");}else{status("workspaceSubtitle","Your selected workspace is being built in this development release. Your verified account is active.");}});
+ $("workspaceSignOut").addEventListener("click",async()=>{try{if(client)await client.auth.signOut();sessionStorage.removeItem("epgp_account_type");sessionStorage.removeItem("epgp_cohort");sessionStorage.removeItem("epgp_verified_email");$("epgpWorkspace").classList.add("portal-hidden");$("epgpPortal").classList.remove("portal-hidden");}catch(e){status("workspaceSubtitle",e.message);}});
+ ready().auth.getSession().then(({data})=>{if(data.session?.user){const u=data.session.user,m=u.user_metadata||{};const role=m.account_type||"student",cohort=m.cohort||"EPGP-18";sessionStorage.setItem("epgp_account_type",role);sessionStorage.setItem("epgp_cohort",cohort);openWorkspace(role,cohort,u.email||"verified account");}}).catch(e=>status("portalLoginStatus",e.message));
+})();
+</script>
 </body></html>
