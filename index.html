@@ -1952,22 +1952,14 @@ window.hubDownloadResource=async function(id){
  $("portalRegRole").addEventListener("change",()=>{$("portalRegCohort").classList.toggle("portal-hidden",$("portalRegRole").value!=="student");$("portalRegRoll").parentElement.style.opacity=$("portalRegRole").value==="student"?"1":".55";});
  async function sendOtp(email,role,cohort,meta,target){
   if(!emailValid(email))throw new Error("Enter a valid email address.");
-  const c=ready();const {error}=await c.auth.signInWithOtp({email,options:{shouldCreateUser:true,data:{...meta,account_type:role,cohort:cohort||null,registration_source:"epgp_planner"}}});
+  const c=ready();const {error}=await c.auth.signInWithOtp({email,options:{shouldCreateUser:false}});
   if(error)throw error;
   pendingSignup={email,role,cohort,meta,target};
   $("portalOtpArea").classList.toggle("portal-hidden",target!=="login");
   if(target==="register"){status("portalRegStatus","Verification code sent. After verifying, your registration details will be attached to your account.");}
  }
  $("portalSendOtp").addEventListener("click",async()=>{try{const cohort=loginRole==="student"?$("portalLoginBatch").value:null;status("portalLoginStatus","Sending verification code…");await sendOtp($("portalLoginEmail").value.trim().toLowerCase(),loginRole,cohort,{}, "login");$("portalOtpArea").classList.remove("portal-hidden");$("portalVerifyOtp").classList.remove("portal-hidden");status("portalLoginStatus","Code sent. Check your email, then enter the code here.");}catch(e){status("portalLoginStatus",e.message||"Unable to send code.");}});
- $("portalRegister").addEventListener("click",async()=>{try{
-  const role=$("portalRegRole").value,cohort=role==="student"?$("portalRegBatch").value:null;
-  const meta={full_name:$("portalRegName").value.trim(),batch_year:$("portalRegBatchYear").value.trim(),roll_number:$("portalRegRoll").value.trim(),phone:$("portalRegPhone").value.trim(),company:$("portalRegCompany").value.trim(),designation:$("portalRegDesignation").value.trim(),linkedin_url:$("portalRegLinkedin").value.trim()};
-  if(!meta.full_name)throw new Error("Enter your full name.");
-  if(role==="student"&&!meta.roll_number)throw new Error("Enter your student roll number.");
-  const email=$("portalRegEmail").value.trim().toLowerCase();status("portalRegStatus","Sending verification code…");
-  await sendOtp(email,role,cohort,meta,"register");status("portalRegStatus","Code sent. Please use the login panel to enter the code and complete verification.");
-  $("portalLoginEmail").value=email;setRole(role);if(cohort)$("portalLoginBatch").value=cohort;$("portalLoginOtp").focus();
- }catch(e){status("portalRegStatus",e.message||"Unable to start registration.");}});
+ $("portalRegister").addEventListener("click",()=>{status("portalRegStatus","New registration is temporarily paused while we connect an isolated staging authentication environment. No registration details have been submitted. Existing verified accounts can still sign in.");});
  $("portalVerifyOtp").addEventListener("click",async()=>{try{
   const email=$("portalLoginEmail").value.trim().toLowerCase(),token=$("portalLoginOtp").value.trim();
   if(!/^\d{6,8}$/.test(token))throw new Error("Enter the verification code from your email.");
@@ -1975,8 +1967,8 @@ window.hubDownloadResource=async function(id){
   verifiedUser=data.user||data.session?.user;if(!verifiedUser)throw new Error("Verification succeeded but no active session was returned.");
   const p=pendingSignup&&pendingSignup.email===email?pendingSignup:null;
   const role=p?.role||loginRole,cohort=p?.cohort||(role==="student"?$("portalLoginBatch").value:null),meta=p?.meta||{};
-  const {error:updateError}=await ready().auth.updateUser({data:{...meta,account_type:role,cohort:cohort||null,registration_source:"epgp_planner"}});
-  if(updateError)throw updateError;
+  if(p?.target==="register"){const {error:updateError}=await ready().auth.updateUser({data:{...meta,account_type:role,cohort:cohort||null,registration_source:"epgp_planner"}});
+  if(updateError)throw updateError;}
   sessionStorage.setItem("epgp_account_type",role);sessionStorage.setItem("epgp_cohort",cohort||"");sessionStorage.setItem("epgp_verified_email",email);
   openWorkspace(role,cohort,email);
  }catch(e){status("portalLoginStatus",e.message||"Verification failed.");}});
