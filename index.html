@@ -521,9 +521,21 @@ async function loadWebsiteTraffic(){
  const host=$('trafficDaily');if(!cloud||!cloudUser){put('trafficUpdated','Administrator sign-in required');return;}
  put('trafficUpdated','Loading website traffic…');
  try{
-  const {data,error}=await cloud.from('planner_analytics_events').select('created_at,visitor_id,user_id,section').eq('event_name','page_view').order('created_at',{ascending:false}).limit(10000);
-  if(error)throw error;
-  const rows=data||[],now=new Date(),todayKey=now.toLocaleDateString('en-CA');
+  // PostgREST/Supabase may cap each response (commonly at 1,000 rows).
+  // Page through the complete result set so lifetime totals are not silently truncated.
+  const pageSize=1000,rows=[];
+  for(let offset=0; ; offset+=pageSize){
+   const {data,error}=await cloud.from('planner_analytics_events')
+    .select('created_at,visitor_id,user_id,section')
+    .eq('event_name','page_view')
+    .order('created_at',{ascending:false})
+    .range(offset,offset+pageSize-1);
+   if(error)throw error;
+   const page=data||[];
+   rows.push(...page);
+   if(page.length<pageSize)break;
+  }
+  const now=new Date(),todayKey=now.toLocaleDateString('en-CA');
   const unique=new Set(rows.map(x=>x.visitor_id).filter(Boolean));
   const todayRows=rows.filter(x=>new Date(x.created_at).toLocaleDateString('en-CA')===todayKey);
   const todayUnique=new Set(todayRows.map(x=>x.visitor_id).filter(Boolean));
